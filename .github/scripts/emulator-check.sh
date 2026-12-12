@@ -43,7 +43,7 @@ shot 02-radar
 
 # Open the first device in the list (Wi-Fi or a mast on the emulator)
 tap_text "dBm"
-sleep 3
+sleep 8
 shot 03-detail-sheet
 
 tap_text "HUNT"
