@@ -4,6 +4,11 @@ name: Emulator check
 # grants permissions, clicks through the main screens and saves screenshots.
 on:
   workflow_dispatch:
+    inputs:
+      dump_screens:
+        description: "Also print small JPEG screenshots (base64) into the log"
+        type: boolean
+        default: false
 
 jobs:
   check:
@@ -30,6 +35,8 @@ jobs:
 
       - name: Run on emulator
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          DUMP_SCREENS: ${{ inputs.dump_screens }}
         with:
           api-level: 34
           arch: x86_64

@@ -67,3 +67,23 @@ grep -nE "FATAL EXCEPTION|AndroidRuntime|$PKG" shots/logcat.txt | head -80 > sho
 echo "---- app log ----"
 cat shots/app-log.txt
 adb shell pidof $PKG && echo "APP STILL RUNNING" || echo "APP NOT RUNNING"
+
+if [ "${DUMP_SCREENS:-false}" = "true" ]; then
+  pip install --quiet pillow > /dev/null 2>&1 || true
+  for f in shots/*.png; do
+    python3 - "$f" <<'PY'
+import base64, io, sys
+from PIL import Image
+path = sys.argv[1]
+img = Image.open(path).convert("RGB")
+img.thumbnail((540, 1200))
+buf = io.BytesIO()
+img.save(buf, "JPEG", quality=72)
+data = base64.b64encode(buf.getvalue()).decode()
+print(f"SCREEN-BEGIN {path}")
+for i in range(0, len(data), 100):
+    print(data[i:i + 100])
+print(f"SCREEN-END {path}")
+PY
+  done
+fi
