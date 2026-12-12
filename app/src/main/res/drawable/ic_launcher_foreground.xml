@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- sweep wedge -->
+    <path
+        android:fillColor="#5536F5C8"
+        android:pathData="M54,54 L54,24 A30,30 0 0,1 75.21,32.79 Z" />
+
+    <!-- rings -->
+    <path
+        android:strokeColor="#FF2B6B62"
+        android:strokeWidth="1.6"
+        android:fillColor="#00000000"
+        android:pathData="M24,54 a30,30 0 1,0 60,0 a30,30 0 1,0 -60,0" />
+    <path
+        android:strokeColor="#FF24564F"
+        android:strokeWidth="1.4"
+        android:fillColor="#00000000"
+        android:pathData="M34,54 a20,20 0 1,0 40,0 a20,20 0 1,0 -40,0" />
+    <path
+        android:strokeColor="#FF1F4741"
+        android:strokeWidth="1.2"
+        android:fillColor="#00000000"
+        android:pathData="M44,54 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0" />
+
+    <!-- sweep line -->
+    <path
+        android:strokeColor="#FF7CF5DC"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M54,54 L75.21,32.79" />
+
+    <!-- blips -->
+    <path android:fillColor="#FF3FD8FF" android:pathData="M64,40 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+    <path android:fillColor="#FF59F28F" android:pathData="M38,62 m-2.5,0 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0" />
+    <path android:fillColor="#FFFFB648" android:pathData="M66,70 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+
+    <!-- centre -->
+    <path android:fillColor="#FFE4EFEE" android:pathData="M54,54 m-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0" />
+</vector>
